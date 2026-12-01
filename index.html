@@ -208,6 +208,23 @@ p{margin:0}
 .demo b{color:#fff}
 .demo button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:1px solid #3b434b;color:#fff;border-radius:4px;width:28px;height:28px;cursor:pointer;font-size:1rem;line-height:1}
 
+/* Photos */
+.photo{margin:0;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#dfe3e8}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo figcaption{font-size:.85rem;color:var(--ink-2);padding:10px 14px;background:#fff;border-top:1px solid var(--line)}
+.section.dark .photo{border-color:var(--line-dark)}
+.section.dark .photo figcaption{background:var(--anthracite-2);color:var(--ink-on-dark-2);border-color:var(--line-dark)}
+.hero-visual{padding:0;overflow:hidden}
+.hero-visual img{width:100%;height:auto;display:block;aspect-ratio:1220/496;object-fit:cover}
+.hero-visual figcaption{padding:14px 18px;margin:0;background:var(--anthracite-2)}
+.card .visual.is-photo{padding:0;overflow:hidden;aspect-ratio:4/3}
+.card .visual.is-photo img{width:100%;height:100%;object-fit:cover}
+.sup-photo{margin-top:28px;max-width:360px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.gallery .photo{display:grid;grid-template-columns:240px 1fr;background:#fff}
+.gallery .photo img{aspect-ratio:4/3;height:100%}
+.gallery .photo figcaption{border-top:0;border-left:1px solid var(--line);display:flex;align-items:center;padding:18px 20px;font-size:.95rem}
+
 /* Responsive */
 @media (max-width:1024px){
   .grid-4{grid-template-columns:repeat(2,1fr)}
@@ -232,10 +249,12 @@ p{margin:0}
   body{font-size:16px}
   .logo-svg{height:40px}
   .section{padding:56px 0}
-  .grid-4,.grid-3,.grid-2,.steps,.markets,.reassure .wrap,.footer .cols,.footer .legal,.form .row{grid-template-columns:1fr}
+  .grid-4,.grid-3,.grid-2,.steps,.markets,.reassure .wrap,.footer .cols,.footer .legal,.form .row,.gallery{grid-template-columns:1fr}
   .reassure .item{padding:18px 0;border-left:0;border-top:1px solid var(--line)}
   .reassure .item:first-child{border-top:0}
   .spec-list li{grid-template-columns:1fr;gap:6px}
+  .gallery .photo{grid-template-columns:1fr}
+  .gallery .photo figcaption{border-left:0;border-top:1px solid var(--line)}
   .hero .wrap{padding-top:48px;padding-bottom:48px}
   .hero .actions .btn{width:100%}
   .form{padding:20px}
@@ -289,44 +308,9 @@ p{margin:0}
         <a class="btn btn-ghost" href="#groupes">Voir la gamme</a>
       </div>
     </div>
-    <figure class="hero-visual" aria-label="Schéma d'un groupe électrogène en conteneur">
-      <svg viewBox="0 0 560 300" role="img" aria-labelledby="heroTitle">
-        <title id="heroTitle">Groupe électrogène en conteneur, vue schématique</title>
-        <defs>
-          <pattern id="louver" width="12" height="6" patternUnits="userSpaceOnUse"><rect width="12" height="2" fill="#5b6572"/></pattern>
-        </defs>
-        <!-- sol -->
-        <line x1="20" y1="262" x2="540" y2="262" stroke="#5b6572" stroke-width="2"/>
-        <!-- conteneur -->
-        <rect x="60" y="90" width="440" height="160" fill="#3a434d" stroke="#aab4bf" stroke-width="2"/>
-        <rect x="60" y="90" width="440" height="14" fill="#2a3139"/>
-        <!-- nervures -->
-        <g stroke="#2a3139" stroke-width="2">
-          <line x1="100" y1="104" x2="100" y2="250"/><line x1="140" y1="104" x2="140" y2="250"/>
-          <line x1="420" y1="104" x2="420" y2="250"/><line x1="460" y1="104" x2="460" y2="250"/>
-        </g>
-        <!-- grilles de ventilation -->
-        <rect x="180" y="120" width="90" height="110" fill="url(#louver)" stroke="#aab4bf"/>
-        <rect x="290" y="120" width="90" height="110" fill="url(#louver)" stroke="#aab4bf"/>
-        <!-- porte + coffret -->
-        <rect x="70" y="120" width="60" height="120" fill="#2f373f" stroke="#aab4bf"/>
-        <rect x="88" y="150" width="24" height="34" fill="#11151a" stroke="var(--accent-svg)" stroke-width="2"/>
-        <circle cx="100" cy="160" r="3" fill="var(--accent-light)"/>
-        <!-- échappement + silencieux -->
-        <rect x="400" y="52" width="70" height="38" rx="6" fill="#2f373f" stroke="#aab4bf"/>
-        <rect x="455" y="30" width="12" height="26" fill="#2f373f" stroke="#aab4bf"/>
-        <!-- pieds ISO -->
-        <rect x="60" y="250" width="22" height="12" fill="#2a3139"/><rect x="478" y="250" width="22" height="12" fill="#2a3139"/>
-        <!-- bande accent -->
-        <rect x="60" y="236" width="440" height="6" fill="var(--accent-svg)"/>
-        <!-- cotes -->
-        <g stroke="var(--accent-light)" stroke-width="1.5" fill="none">
-          <line x1="60" y1="280" x2="500" y2="280"/><line x1="60" y1="274" x2="60" y2="286"/><line x1="500" y1="274" x2="500" y2="286"/>
-          <line x1="528" y1="90" x2="528" y2="250"/><line x1="522" y1="90" x2="534" y2="90"/><line x1="522" y1="250" x2="534" y2="250"/>
-        </g>
-        <text x="280" y="296" fill="var(--accent-light)" font-size="12" text-anchor="middle" font-family="Inter,Arial,sans-serif">Conteneur ISO, transport routier, maritime ou aérien</text>
-      </svg>
-      <figcaption><span><b>Conteneur</b> 50 à 400 kW, versions redondantes 2 × 72 et 2 × 128 kW</span><span><b>Service continu</b> ou secours automatique</span></figcaption>
+    <figure class="hero-visual">
+      <img src="img/site-fecamp-groupes-remorque.jpg" width="1220" height="496" alt="Groupes électrogènes sur remorque en livrée camouflage devant le site 2H Energy de Fécamp" fetchpriority="high">
+      <figcaption><span><b>Site de Fécamp</b> : groupes électrogènes sur remorque en livrée camouflage</span><span><b>Du portable</b> au conteneur</span></figcaption>
     </figure>
   </div>
 </section>
@@ -421,7 +405,7 @@ p{margin:0}
     <p class="lead">Une centrale d'énergie ne se limite pas à un moteur et un alternateur. 2H Energy fournit l'enveloppe, la distribution et les moyens d'essai, y compris les résistances et le touret d'alimentation.</p>
     <div class="grid grid-4">
       <article class="card">
-        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M20 50 L100 20 L180 50 L180 95 L20 95 Z" fill="none" stroke="currentColor" stroke-width="3"/><rect x="85" y="60" width="30" height="35" fill="var(--accent-svg)"/><line x1="20" y1="50" x2="180" y2="50" stroke="currentColor" stroke-width="3"/></svg></div>
+        <div class="visual is-photo"><img src="img/shelters-conteneurs.jpg" width="420" height="334" alt="Shelters et conteneurs techniques 2H Energy installés sur un site extérieur" loading="lazy"></div>
         <h3>Shelters</h3>
         <p>Abris techniques en aluminium, inox ou structure allégée, conçus pour protéger les équipements d'énergie en environnement sévère et faciliter le transport.</p>
       </article>
@@ -453,6 +437,10 @@ p{margin:0}
       <p class="lead">Les automatismes MAGE, développés par 2H Energy, assurent le démarrage, la surveillance et la permutation des sources. Ils se complètent d'un logiciel de supervision et de modules de communication.</p>
       <p class="lead" style="margin-top:12px">Un seul interlocuteur pour le groupe, son automatisme et sa télésurveillance : c'est le gage d'une centrale cohérente et maintenable dans le temps.</p>
       <div class="actions" style="margin-top:28px"><a class="btn btn-dark" href="#contact">Parler à un spécialiste automatisme</a></div>
+      <figure class="photo sup-photo">
+        <img src="img/mage-dsp3.jpg" width="418" height="332" alt="Écran tactile de l'automatisme MAGE DSP 3 affichant le synoptique d'une centrale" loading="lazy">
+        <figcaption>Interface tactile MAGE DSP 3 : synoptique de la centrale, puissances et états en temps réel.</figcaption>
+      </figure>
     </div>
     <div class="panel">
       <svg viewBox="0 0 520 220" role="img" aria-labelledby="panelTitle">
@@ -557,6 +545,16 @@ p{margin:0}
       <article class="step"><span class="num">03</span><h3>Conseil et rénovation</h3><p>Réhabilitation électrique, adaptation des automatismes existants, remplacement complet et mise à niveau technologique des centrales en service.</p></article>
       <article class="step"><span class="num">04</span><h3>Formations</h3><p>Formation des équipes d'exploitation et de maintenance à la conduite et à l'entretien des groupes et des automatismes MAGE.</p></article>
       <article class="step"><span class="num">05</span><h3>Maintien en conditions opérationnelles</h3><p>Inspection, maintenance et formation à la maintenance pour les matériels déployés, en France comme à l'export.</p></article>
+    </div>
+    <div class="gallery">
+      <figure class="photo">
+        <img src="img/centrale-installee.jpg" width="420" height="332" alt="Groupe électrogène industriel installé dans un local technique" loading="lazy">
+        <figcaption>Installation et mise en service de centrales complètes, en local technique ou en extérieur.</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="img/vehicules-intervention.jpg" width="424" height="332" alt="Véhicules d'intervention 2H Energy devant le site de Fécamp" loading="lazy">
+        <figcaption>Équipes d'intervention basées à Fécamp pour la maintenance et la réparation, en France et à l'export.</figcaption>
+      </figure>
     </div>
     <p class="services-note">Le service pièces de rechange couvre les matériels 2H Energy ainsi que les marques Houvenaghel, Hennequin, Diesel Energie, Groel et Ceres.</p>
   </div>
