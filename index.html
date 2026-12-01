@@ -50,8 +50,11 @@
   --ink-on-dark-2:#c9d0d7;
   --line:#d3d8de;
   --line-dark:#3b434b;
-  --accent:#e8600f;
-  --accent-dark:#c74f08;
+  --accent:#861032;
+  --accent-dark:#5e0a22;
+  --accent-light:#ec5a86;
+  --accent-svg:#861032;
+  --brand-grad:linear-gradient(90deg,#861032,#bf5977);
   --accent-ink:#ffffff;
   --radius:6px;
   --max:1200px;
@@ -69,10 +72,10 @@ h3{font-size:1.15rem;font-weight:700}
 p{margin:0}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
 .section{padding:72px 0}
-.section.dark{background:var(--anthracite);color:var(--ink-on-dark)}
+.section.dark{background:var(--anthracite);color:var(--ink-on-dark);--accent-svg:#ec5a86}
 .section.dark h2,.section.dark h3{color:#fff}
 .kicker{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
-.section.dark .kicker{color:#ff8a3d}
+.section.dark .kicker,.hero .kicker{color:#f48fae}
 .lead{font-size:1.1rem;color:var(--ink-2);max-width:760px;margin-top:14px}
 .section.dark .lead{color:var(--ink-on-dark-2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:var(--radius);font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit;transition:background .15s,border-color .15s,color .15s;min-height:48px}
@@ -85,13 +88,10 @@ p{margin:0}
 .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* Header */
-.header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);border-top:4px solid;border-image:var(--brand-grad) 1}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.04em;font-size:1.2rem;color:var(--ink);white-space:nowrap;flex:none}
-.logo .mark{width:38px;height:38px;flex:none;background:var(--anthracite);color:#fff;border-radius:4px;display:grid;place-items:center;font-size:.95rem;font-weight:800;position:relative;overflow:hidden}
-.logo .mark::after{content:"";position:absolute;right:0;bottom:0;width:12px;height:12px;background:var(--accent)}
-.logo span.name{color:var(--ink)}
-.logo span.name b{color:var(--accent)}
+.logo{display:flex;align-items:center;text-decoration:none;color:#000;flex:none;--accent-tag:#d42964}
+.logo-svg{height:46px;width:auto}
 .menu{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0}
 .m-quote{display:none}
 .menu a{text-decoration:none;font-weight:600;font-size:.92rem;color:var(--ink-2);white-space:nowrap}
@@ -105,13 +105,13 @@ p{margin:0}
 .header .btn{padding:10px 16px;min-height:42px;white-space:nowrap;font-size:.92rem}
 
 /* Hero */
-.hero{background:var(--anthracite);color:var(--ink-on-dark);position:relative;overflow:hidden}
+.hero{background:var(--anthracite);color:var(--ink-on-dark);position:relative;overflow:hidden;--accent-svg:#ec5a86}
 .hero::before{content:"";position:absolute;inset:0;background:
   linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,
   linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px;pointer-events:none}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:72px}
 .hero h1{color:#fff}
-.hero h1 em{font-style:normal;color:#ff8a3d}
+.hero h1 em{font-style:normal;color:var(--accent-light)}
 .hero .lead{color:var(--ink-on-dark-2);font-size:1.15rem}
 .hero .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
 .hero-visual{background:var(--anthracite-2);border:1px solid var(--line-dark);border-radius:8px;padding:18px}
@@ -136,8 +136,9 @@ p{margin:0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:12px;position:relative}
 .card .visual{background:#eceff2;border-radius:6px;padding:18px;color:var(--anthracite)}
 .card .visual svg{width:100%;height:auto;max-height:120px}
-.card .range{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;color:var(--anthracite);background:#fff1e8;border:1px solid #f7c8a8;border-radius:999px;padding:5px 12px;align-self:flex-start;max-width:100%;line-height:1.3}
+.card .range{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;color:var(--anthracite);background:#fbe7ee;border:1px solid #e3a3b9;border-radius:999px;padding:5px 12px;align-self:flex-start;max-width:100%;line-height:1.3}
 .card .range::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.section.dark .card .range::before{background:var(--accent-light)}
 .card p{color:var(--ink-2);font-size:.97rem}
 .card ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:.95rem}
 .card ul li{margin:4px 0}
@@ -146,7 +147,7 @@ p{margin:0}
 .section.dark .card{background:var(--anthracite-2);border-color:var(--line-dark);color:var(--ink-on-dark)}
 .section.dark .card p,.section.dark .card ul{color:var(--ink-on-dark-2)}
 .section.dark .card .visual{background:#333a42;color:#fff}
-.section.dark .card .range{background:rgba(232,96,15,.14);border-color:rgba(255,138,61,.5);color:#fff}
+.section.dark .card .range{background:rgba(134,16,50,.3);border-color:rgba(236,90,134,.6);color:#fff}
 
 /* Supervision */
 .supervision .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
@@ -155,7 +156,7 @@ p{margin:0}
 .spec-list li:last-child{border-bottom:1px solid var(--line-dark)}
 .spec-list b{color:#fff;font-size:1rem}
 .spec-list span{color:var(--ink-on-dark-2);font-size:.97rem}
-.panel{background:#11151a;border:1px solid var(--line-dark);border-radius:8px;padding:20px;color:#fff}
+.panel{--accent-svg:#ec5a86;background:#11151a;border:1px solid var(--line-dark);border-radius:8px;padding:20px;color:#fff}
 .panel svg{width:100%;height:auto}
 
 /* Marchés */
@@ -177,7 +178,7 @@ p{margin:0}
 .cta .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
 .contact-box{margin-top:28px;display:grid;gap:14px}
 .contact-box a.tel{font-size:1.6rem;font-weight:800;color:#fff;text-decoration:none;letter-spacing:.01em}
-.contact-box a.tel:hover{color:#ff8a3d}
+.contact-box a.tel:hover{color:var(--accent-light)}
 .contact-box address{font-style:normal;color:var(--ink-on-dark-2);line-height:1.6}
 .form{background:#fff;color:var(--ink);border-radius:8px;padding:28px;border:1px solid var(--line)}
 .form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -229,6 +230,7 @@ p{margin:0}
 }
 @media (max-width:640px){
   body{font-size:16px}
+  .logo-svg{height:40px}
   .section{padding:56px 0}
   .grid-4,.grid-3,.grid-2,.steps,.markets,.reassure .wrap,.footer .cols,.footer .legal,.form .row{grid-template-columns:1fr}
   .reassure .item{padding:18px 0;border-left:0;border-top:1px solid var(--line)}
@@ -247,9 +249,8 @@ p{margin:0}
 <header class="header">
   <div class="wrap">
     <nav class="nav" id="nav" aria-label="Navigation principale">
-      <a class="logo" href="#top" aria-label="2H Energy, retour en haut de page">
-        <span class="mark" aria-hidden="true">2H</span>
-        <span class="name">2H <b>ENERGY</b></span>
+      <a class="logo" href="#top" title="2H Energy, retour en haut de page">
+        <svg class="logo-svg" viewBox="0 0 232 60" role="img" aria-label="2H Energy, Energy Team"><g font-family="Inter,Arial,Helvetica,sans-serif" font-style="italic"><text x="0" y="42" font-size="50" font-weight="900" letter-spacing="-3" fill="currentColor">2H</text><text x="76" y="42" font-size="25" font-weight="800" letter-spacing="-.5" fill="currentColor">ENERGY</text><text x="92" y="57" font-size="12.5" font-weight="600" font-style="normal" fill="var(--accent-tag)">Energy Team</text></g></svg>
       </a>
       <ul class="menu">
         <li><a href="#groupes">Groupes électrogènes</a></li>
@@ -309,21 +310,21 @@ p{margin:0}
         <rect x="290" y="120" width="90" height="110" fill="url(#louver)" stroke="#aab4bf"/>
         <!-- porte + coffret -->
         <rect x="70" y="120" width="60" height="120" fill="#2f373f" stroke="#aab4bf"/>
-        <rect x="88" y="150" width="24" height="34" fill="#11151a" stroke="#e8600f" stroke-width="2"/>
-        <circle cx="100" cy="160" r="3" fill="#ff8a3d"/>
+        <rect x="88" y="150" width="24" height="34" fill="#11151a" stroke="var(--accent-svg)" stroke-width="2"/>
+        <circle cx="100" cy="160" r="3" fill="var(--accent-light)"/>
         <!-- échappement + silencieux -->
         <rect x="400" y="52" width="70" height="38" rx="6" fill="#2f373f" stroke="#aab4bf"/>
         <rect x="455" y="30" width="12" height="26" fill="#2f373f" stroke="#aab4bf"/>
         <!-- pieds ISO -->
         <rect x="60" y="250" width="22" height="12" fill="#2a3139"/><rect x="478" y="250" width="22" height="12" fill="#2a3139"/>
         <!-- bande accent -->
-        <rect x="60" y="236" width="440" height="6" fill="#e8600f"/>
+        <rect x="60" y="236" width="440" height="6" fill="var(--accent-svg)"/>
         <!-- cotes -->
-        <g stroke="#ff8a3d" stroke-width="1.5" fill="none">
+        <g stroke="var(--accent-light)" stroke-width="1.5" fill="none">
           <line x1="60" y1="280" x2="500" y2="280"/><line x1="60" y1="274" x2="60" y2="286"/><line x1="500" y1="274" x2="500" y2="286"/>
           <line x1="528" y1="90" x2="528" y2="250"/><line x1="522" y1="90" x2="534" y2="90"/><line x1="522" y1="250" x2="534" y2="250"/>
         </g>
-        <text x="280" y="296" fill="#ff8a3d" font-size="12" text-anchor="middle" font-family="Inter,Arial,sans-serif">Conteneur ISO, transport routier, maritime ou aérien</text>
+        <text x="280" y="296" fill="var(--accent-light)" font-size="12" text-anchor="middle" font-family="Inter,Arial,sans-serif">Conteneur ISO, transport routier, maritime ou aérien</text>
       </svg>
       <figcaption><span><b>Conteneur</b> 50 à 400 kW, versions redondantes 2 × 72 et 2 × 128 kW</span><span><b>Service continu</b> ou secours automatique</span></figcaption>
     </figure>
@@ -361,7 +362,7 @@ p{margin:0}
     <div class="grid grid-3">
 
       <article class="card">
-        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="40" y="30" width="120" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><rect x="60" y="20" width="80" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="95" r="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="140" cy="95" r="8" fill="none" stroke="currentColor" stroke-width="3"/><rect x="55" y="45" width="30" height="30" fill="#e8600f"/><line x1="100" y1="45" x2="145" y2="45" stroke="currentColor" stroke-width="3"/><line x1="100" y1="60" x2="145" y2="60" stroke="currentColor" stroke-width="3"/><line x1="100" y1="75" x2="145" y2="75" stroke="currentColor" stroke-width="3"/></svg></div>
+        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="40" y="30" width="120" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><rect x="60" y="20" width="80" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="95" r="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="140" cy="95" r="8" fill="none" stroke="currentColor" stroke-width="3"/><rect x="55" y="45" width="30" height="30" fill="var(--accent-svg)"/><line x1="100" y1="45" x2="145" y2="45" stroke="currentColor" stroke-width="3"/><line x1="100" y1="60" x2="145" y2="60" stroke="currentColor" stroke-width="3"/><line x1="100" y1="75" x2="145" y2="75" stroke="currentColor" stroke-width="3"/></svg></div>
         <h3>Groupes portables</h3>
         <span class="range">1,4 et 3,1 kW · 230 V 50 Hz</span>
         <p>Énergie autonome transportable par une ou deux personnes, pour les postes isolés, les interventions et les unités mobiles.</p>
@@ -369,7 +370,7 @@ p{margin:0}
       </article>
 
       <article class="card">
-        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="20" y="30" width="160" height="60" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="20" y="30" width="160" height="10" fill="currentColor"/><g stroke="currentColor" stroke-width="3"><line x1="40" y1="50" x2="80" y2="50"/><line x1="40" y1="60" x2="80" y2="60"/><line x1="40" y1="70" x2="80" y2="70"/><line x1="40" y1="80" x2="80" y2="80"/><line x1="120" y1="50" x2="160" y2="50"/><line x1="120" y1="60" x2="160" y2="60"/><line x1="120" y1="70" x2="160" y2="70"/><line x1="120" y1="80" x2="160" y2="80"/></g><rect x="92" y="52" width="16" height="22" fill="#e8600f"/><rect x="30" y="90" width="20" height="8" fill="currentColor"/><rect x="150" y="90" width="20" height="8" fill="currentColor"/></svg></div>
+        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="20" y="30" width="160" height="60" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="20" y="30" width="160" height="10" fill="currentColor"/><g stroke="currentColor" stroke-width="3"><line x1="40" y1="50" x2="80" y2="50"/><line x1="40" y1="60" x2="80" y2="60"/><line x1="40" y1="70" x2="80" y2="70"/><line x1="40" y1="80" x2="80" y2="80"/><line x1="120" y1="50" x2="160" y2="50"/><line x1="120" y1="60" x2="160" y2="60"/><line x1="120" y1="70" x2="160" y2="70"/><line x1="120" y1="80" x2="160" y2="80"/></g><rect x="92" y="52" width="16" height="22" fill="var(--accent-svg)"/><rect x="30" y="90" width="20" height="8" fill="currentColor"/><rect x="150" y="90" width="20" height="8" fill="currentColor"/></svg></div>
         <h3>Groupes capotés insonorisés</h3>
         <span class="range">4 à 45 kW · 80 à 320 kW</span>
         <p>Capot insonorisé pour les sites occupés : centrales de télécommunications, bâtiments de santé, industrie. Gamme standard jusqu'à 720 kVA, autres motorisations sur demande.</p>
@@ -377,7 +378,7 @@ p{margin:0}
       </article>
 
       <article class="card">
-        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="30" y="25" width="130" height="55" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="30" y="25" width="130" height="9" fill="currentColor"/><line x1="160" y1="80" x2="190" y2="80" stroke="currentColor" stroke-width="3"/><circle cx="190" cy="84" r="4" fill="#e8600f"/><circle cx="60" cy="90" r="11" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="130" cy="90" r="11" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="90" r="3" fill="currentColor"/><circle cx="130" cy="90" r="3" fill="currentColor"/><rect x="45" y="45" width="40" height="25" fill="#e8600f"/></svg></div>
+        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="30" y="25" width="130" height="55" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="30" y="25" width="130" height="9" fill="currentColor"/><line x1="160" y1="80" x2="190" y2="80" stroke="currentColor" stroke-width="3"/><circle cx="190" cy="84" r="4" fill="var(--accent-svg)"/><circle cx="60" cy="90" r="11" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="130" cy="90" r="11" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="90" r="3" fill="currentColor"/><circle cx="130" cy="90" r="3" fill="currentColor"/><rect x="45" y="45" width="40" height="25" fill="var(--accent-svg)"/></svg></div>
         <h3>Groupes sur remorque</h3>
         <span class="range">3,3 à 116 kW · 400 V 50 Hz</span>
         <p>Remorque routière ou chantier pour déplacer l'énergie là où elle manque : secours temporaire, événements, sites en construction, déploiements.</p>
@@ -385,7 +386,7 @@ p{margin:0}
       </article>
 
       <article class="card">
-        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="15" y="25" width="170" height="65" fill="none" stroke="currentColor" stroke-width="3"/><g stroke="currentColor" stroke-width="3"><line x1="40" y1="25" x2="40" y2="90"/><line x1="160" y1="25" x2="160" y2="90"/></g><g stroke="currentColor" stroke-width="2"><line x1="60" y1="40" x2="100" y2="40"/><line x1="60" y1="50" x2="100" y2="50"/><line x1="60" y1="60" x2="100" y2="60"/><line x1="60" y1="70" x2="100" y2="70"/><line x1="110" y1="40" x2="150" y2="40"/><line x1="110" y1="50" x2="150" y2="50"/><line x1="110" y1="60" x2="150" y2="60"/><line x1="110" y1="70" x2="150" y2="70"/></g><rect x="15" y="82" width="170" height="4" fill="#e8600f"/><rect x="150" y="10" width="22" height="15" fill="none" stroke="currentColor" stroke-width="3"/><rect x="15" y="90" width="12" height="8" fill="currentColor"/><rect x="173" y="90" width="12" height="8" fill="currentColor"/></svg></div>
+        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="15" y="25" width="170" height="65" fill="none" stroke="currentColor" stroke-width="3"/><g stroke="currentColor" stroke-width="3"><line x1="40" y1="25" x2="40" y2="90"/><line x1="160" y1="25" x2="160" y2="90"/></g><g stroke="currentColor" stroke-width="2"><line x1="60" y1="40" x2="100" y2="40"/><line x1="60" y1="50" x2="100" y2="50"/><line x1="60" y1="60" x2="100" y2="60"/><line x1="60" y1="70" x2="100" y2="70"/><line x1="110" y1="40" x2="150" y2="40"/><line x1="110" y1="50" x2="150" y2="50"/><line x1="110" y1="60" x2="150" y2="60"/><line x1="110" y1="70" x2="150" y2="70"/></g><rect x="15" y="82" width="170" height="4" fill="var(--accent-svg)"/><rect x="150" y="10" width="22" height="15" fill="none" stroke="currentColor" stroke-width="3"/><rect x="15" y="90" width="12" height="8" fill="currentColor"/><rect x="173" y="90" width="12" height="8" fill="currentColor"/></svg></div>
         <h3>Groupes en conteneur</h3>
         <span class="range">50 à 400 kW · redondance 2 × 72 et 2 × 128 kW</span>
         <p>Centrale d'énergie complète dans un conteneur ISO : service continu ou secours automatique, fonctionnement solo ou couplable, transport routier, maritime ou aérien.</p>
@@ -393,7 +394,7 @@ p{margin:0}
       </article>
 
       <article class="card">
-        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="40" y="30" width="110" height="50" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="40" y="30" width="110" height="9" fill="currentColor"/><circle cx="60" cy="90" r="10" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="130" cy="90" r="10" fill="none" stroke="currentColor" stroke-width="3"/><line x1="150" y1="60" x2="185" y2="45" stroke="currentColor" stroke-width="3"/><line x1="20" y1="80" x2="40" y2="70" stroke="currentColor" stroke-width="3"/><rect x="55" y="48" width="25" height="22" fill="#e8600f"/><text x="95" y="66" fill="currentColor" font-size="13" font-weight="700" font-family="Inter,Arial,sans-serif">400 Hz</text></svg></div>
+        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="40" y="30" width="110" height="50" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="40" y="30" width="110" height="9" fill="currentColor"/><circle cx="60" cy="90" r="10" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="130" cy="90" r="10" fill="none" stroke="currentColor" stroke-width="3"/><line x1="150" y1="60" x2="185" y2="45" stroke="currentColor" stroke-width="3"/><line x1="20" y1="80" x2="40" y2="70" stroke="currentColor" stroke-width="3"/><rect x="55" y="48" width="25" height="22" fill="var(--accent-svg)"/><text x="95" y="66" fill="currentColor" font-size="13" font-weight="700" font-family="Inter,Arial,sans-serif">400 Hz</text></svg></div>
         <h3>Chariots de piste aéronautiques</h3>
         <span class="range">Jusqu'à 120 kVA · 28 Vcc et 115/200 V 400 Hz</span>
         <p>Groupes de parc aérotransportables pour l'alimentation des aéronefs au sol, de -30 °C à +50 °C. Versions 20 kW 28 Vcc, 90 kW 400 Hz et 120 kVA 400 Hz ou 28 Vcc 2 000 A.</p>
@@ -401,7 +402,7 @@ p{margin:0}
       </article>
 
       <article class="card">
-        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M20 80 L40 50 L120 50 L150 60 L185 60 L185 85 L20 85 Z" fill="none" stroke="currentColor" stroke-width="3"/><rect x="60" y="30" width="50" height="20" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="55" cy="90" r="10" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="150" cy="90" r="10" fill="none" stroke="currentColor" stroke-width="3"/><rect x="70" y="58" width="36" height="20" fill="#e8600f"/><text x="118" y="44" fill="currentColor" font-size="12" font-weight="700" font-family="Inter,Arial,sans-serif">28 Vcc</text></svg></div>
+        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M20 80 L40 50 L120 50 L150 60 L185 60 L185 85 L20 85 Z" fill="none" stroke="currentColor" stroke-width="3"/><rect x="60" y="30" width="50" height="20" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="55" cy="90" r="10" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="150" cy="90" r="10" fill="none" stroke="currentColor" stroke-width="3"/><rect x="70" y="58" width="36" height="20" fill="var(--accent-svg)"/><text x="118" y="44" fill="currentColor" font-size="12" font-weight="700" font-family="Inter,Arial,sans-serif">28 Vcc</text></svg></div>
         <h3>Groupes intégrables</h3>
         <span class="range">5 à 100 kW · 28 Vcc ou 230/400 V</span>
         <p>Groupes conçus pour être intégrés dans un véhicule, un shelter ou une machine : alimentation 28 Vcc pour véhicules blindés, 230 V pour les équipements embarqués.</p>
@@ -420,22 +421,22 @@ p{margin:0}
     <p class="lead">Une centrale d'énergie ne se limite pas à un moteur et un alternateur. 2H Energy fournit l'enveloppe, la distribution et les moyens d'essai, y compris les résistances et le touret d'alimentation.</p>
     <div class="grid grid-4">
       <article class="card">
-        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M20 50 L100 20 L180 50 L180 95 L20 95 Z" fill="none" stroke="currentColor" stroke-width="3"/><rect x="85" y="60" width="30" height="35" fill="#e8600f"/><line x1="20" y1="50" x2="180" y2="50" stroke="currentColor" stroke-width="3"/></svg></div>
+        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M20 50 L100 20 L180 50 L180 95 L20 95 Z" fill="none" stroke="currentColor" stroke-width="3"/><rect x="85" y="60" width="30" height="35" fill="var(--accent-svg)"/><line x1="20" y1="50" x2="180" y2="50" stroke="currentColor" stroke-width="3"/></svg></div>
         <h3>Shelters</h3>
         <p>Abris techniques en aluminium, inox ou structure allégée, conçus pour protéger les équipements d'énergie en environnement sévère et faciliter le transport.</p>
       </article>
       <article class="card">
-        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="15" y="30" width="170" height="65" fill="none" stroke="currentColor" stroke-width="3"/><line x1="100" y1="30" x2="100" y2="95" stroke="currentColor" stroke-width="3"/><rect x="30" y="45" width="55" height="35" fill="none" stroke="currentColor" stroke-width="2"/><rect x="115" y="45" width="55" height="35" fill="none" stroke="currentColor" stroke-width="2"/><rect x="50" y="55" width="15" height="15" fill="#e8600f"/><rect x="135" y="55" width="15" height="15" fill="#e8600f"/></svg></div>
+        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="15" y="30" width="170" height="65" fill="none" stroke="currentColor" stroke-width="3"/><line x1="100" y1="30" x2="100" y2="95" stroke="currentColor" stroke-width="3"/><rect x="30" y="45" width="55" height="35" fill="none" stroke="currentColor" stroke-width="2"/><rect x="115" y="45" width="55" height="35" fill="none" stroke="currentColor" stroke-width="2"/><rect x="50" y="55" width="15" height="15" fill="var(--accent-svg)"/><rect x="135" y="55" width="15" height="15" fill="var(--accent-svg)"/></svg></div>
         <h3>E-houses</h3>
         <p>Modules préfabriqués ou conteneurs modifiés intégrant l'appareillage moyenne et basse tension. Protection contre les atmosphères explosives, le feu et les séismes. Livraison montée ou en sections à assembler sur site.</p>
       </article>
       <article class="card">
-        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="45" y="15" width="110" height="85" fill="none" stroke="currentColor" stroke-width="3"/><g stroke="currentColor" stroke-width="2"><line x1="60" y1="35" x2="140" y2="35"/><line x1="60" y1="50" x2="140" y2="50"/><line x1="60" y1="65" x2="140" y2="65"/><line x1="60" y1="80" x2="140" y2="80"/></g><rect x="60" y="28" width="14" height="14" fill="#e8600f"/><rect x="60" y="58" width="14" height="14" fill="#e8600f"/></svg></div>
+        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="45" y="15" width="110" height="85" fill="none" stroke="currentColor" stroke-width="3"/><g stroke="currentColor" stroke-width="2"><line x1="60" y1="35" x2="140" y2="35"/><line x1="60" y1="50" x2="140" y2="50"/><line x1="60" y1="65" x2="140" y2="65"/><line x1="60" y1="80" x2="140" y2="80"/></g><rect x="60" y="28" width="14" height="14" fill="var(--accent-svg)"/><rect x="60" y="58" width="14" height="14" fill="var(--accent-svg)"/></svg></div>
         <h3>Tableaux électriques</h3>
         <p>Coffrets et tableaux de contrôle-commande et de distribution basse tension, intégrant les automatismes MAGE, pour le secours automatique et le couplage de plusieurs groupes.</p>
       </article>
       <article class="card">
-        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="30" y="25" width="140" height="60" fill="none" stroke="currentColor" stroke-width="3"/><g stroke="#e8600f" stroke-width="3"><path d="M45 40 l10 10 l-10 10 l10 10 l-10 10"/><path d="M75 40 l10 10 l-10 10 l10 10 l-10 10"/><path d="M105 40 l10 10 l-10 10 l10 10 l-10 10"/><path d="M135 40 l10 10 l-10 10 l10 10 l-10 10"/></g><circle cx="55" cy="95" r="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="145" cy="95" r="8" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
+        <div class="visual"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="30" y="25" width="140" height="60" fill="none" stroke="currentColor" stroke-width="3"/><g stroke="var(--accent-svg)" stroke-width="3"><path d="M45 40 l10 10 l-10 10 l10 10 l-10 10"/><path d="M75 40 l10 10 l-10 10 l10 10 l-10 10"/><path d="M105 40 l10 10 l-10 10 l10 10 l-10 10"/><path d="M135 40 l10 10 l-10 10 l10 10 l-10 10"/></g><circle cx="55" cy="95" r="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="145" cy="95" r="8" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
         <h3>Résistances et bancs de charge</h3>
         <p>Bancs de charge issus d'un brevet 2H Energy pour tester groupes et centrales en conditions réelles. Montage sur remorque ou intégration en conteneur.</p>
       </article>
@@ -464,16 +465,16 @@ p{margin:0}
           <text x="44" y="90" font-size="10" fill="#c9d0d7">Enregistrements graphiques</text>
           <text x="44" y="104" font-size="10" fill="#c9d0d7">Port Ethernet</text>
         </g>
-        <rect x="34" y="118" width="60" height="12" rx="2" fill="#e8600f"/>
+        <rect x="34" y="118" width="60" height="12" rx="2" fill="var(--accent-svg)"/>
         <rect x="100" y="118" width="40" height="12" rx="2" fill="#3b434b"/>
         <rect x="146" y="118" width="60" height="12" rx="2" fill="#3b434b"/>
 
         <rect x="20" y="160" width="200" height="44" rx="6" fill="#2a3036" stroke="#aab4bf" stroke-width="2"/>
         <g font-family="Inter,Arial,sans-serif" fill="#eef1f4"><text x="34" y="179" font-size="12" font-weight="700">MAGE DSP II+</text><text x="34" y="194" font-size="10" fill="#c9d0d7">Acquisition et interface opérateur</text></g>
-        <line x1="120" y1="140" x2="120" y2="160" stroke="#ff8a3d" stroke-width="2"/>
+        <line x1="120" y1="140" x2="120" y2="160" stroke="var(--accent-light)" stroke-width="2"/>
 
-        <line x1="220" y1="80" x2="300" y2="80" stroke="#ff8a3d" stroke-width="2" stroke-dasharray="5 4"/>
-        <line x1="220" y1="182" x2="300" y2="182" stroke="#ff8a3d" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="220" y1="80" x2="300" y2="80" stroke="var(--accent-light)" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="220" y1="182" x2="300" y2="182" stroke="var(--accent-light)" stroke-width="2" stroke-dasharray="5 4"/>
 
         <rect x="300" y="40" width="200" height="80" rx="6" fill="#2a3036" stroke="#aab4bf" stroke-width="2"/>
         <g font-family="Inter,Arial,sans-serif" fill="#eef1f4"><text x="314" y="64" font-size="12" font-weight="700">Logiciel REMOTE CONTROL</text><text x="314" y="82" font-size="10" fill="#c9d0d7">Visualiser et piloter un ou</text><text x="314" y="96" font-size="10" fill="#c9d0d7">plusieurs groupes depuis un PC</text><text x="314" y="110" font-size="10" fill="#c9d0d7">Interface identique au MAGE</text></g>
@@ -627,7 +628,7 @@ p{margin:0}
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="logo" href="#top" style="color:#fff"><span class="mark" aria-hidden="true">2H</span><span class="name" style="color:#fff">2H <b>ENERGY</b></span></a>
+        <a class="logo" href="#top" style="color:#fff;--accent-tag:#ec5a86"><svg class="logo-svg" viewBox="0 0 232 60" role="img" aria-label="2H Energy, Energy Team"><g font-family="Inter,Arial,Helvetica,sans-serif" font-style="italic"><text x="0" y="42" font-size="50" font-weight="900" letter-spacing="-3" fill="currentColor">2H</text><text x="76" y="42" font-size="25" font-weight="800" letter-spacing="-.5" fill="currentColor">ENERGY</text><text x="92" y="57" font-size="12.5" font-weight="600" font-style="normal" fill="var(--accent-tag)">Energy Team</text></g></svg></a>
         <p style="margin-top:14px">Conception, fabrication, installation et maintenance de groupes électrogènes et de systèmes d'énergie pour installations civiles et militaires.</p>
       </div>
       <div>
